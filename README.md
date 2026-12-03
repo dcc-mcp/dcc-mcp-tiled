@@ -96,8 +96,12 @@ Without `DCC_MCP_TILED_ALLOWED_ROOTS`, only the server's current working
 directory is accessible.
 
 The MCP endpoint is registered with DCC-MCP Core and is also available directly
-from the adapter's loopback HTTP server. Use `dccmcp list` to discover live
-instances and their MCP URLs, then use `dccmcp search` to find typed tools.
+from the adapter's loopback HTTP server. The discovery examples below require
+the standalone [`dccmcp` CLI](https://github.com/dcc-mcp/dcc-mcp-cli#install),
+which is separate from the Core 0.20.14 CLI used by the catalog-plan wrapper.
+Use `dccmcp list` to discover live instances and their MCP URLs, then search
+for Tiled tools with `dccmcp search --dcc-type tiled --query map`. When multiple
+Tiled instances are present, add `--instance-id <id>` to select one.
 
 ## Safety contract
 
