@@ -199,8 +199,10 @@ adapter.
 
 ### `core_cli_unavailable` / `core_cli_untrusted` / `core_cli_version_mismatch` / exit 10
 
-Install the official `dcc-mcp-cli` asset for the same final release reported by
-the imported Python Core package. Verify the release's signed platform update
+The catalog-plan wrapper currently attests only Core 0.20.14 and its matching
+official `dcc-mcp-cli` asset. A newer supported Core version reports
+`release_not_attested` for this wrapper; a matching newer CLI alone cannot make
+the plan available. For Core 0.20.14, verify the release's signed platform update
 manifest and CLI checksum, then set `DCC_MCP_TILED_CORE_CLI` to that absolute
 asset path or place only that asset on `PATH`. The report is an honest blocker;
 it does not open a browser or claim that version output proves provenance. A
