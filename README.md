@@ -96,8 +96,8 @@ Without `DCC_MCP_TILED_ALLOWED_ROOTS`, only the server's current working
 directory is accessible.
 
 The MCP endpoint is registered with DCC-MCP Core and is also available directly
-from the adapter's loopback HTTP server. Use `dcc-mcp-cli instances` to discover
-the active URL and typed capabilities.
+from the adapter's loopback HTTP server. Use `dccmcp list` to discover live
+instances and their MCP URLs, then use `dccmcp search` to find typed tools.
 
 ## Safety contract
 
