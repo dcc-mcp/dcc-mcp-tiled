@@ -9,9 +9,9 @@
   against the platform update manifest that Core publishes with a Sigstore
   bundle. Matching `--version` output alone is never trusted.
 - Tiled 1.10.0 or newer with the official `--evaluate` scripting interface.
-- A trusted `dcc-mcp-tiled` wheel. The project is not currently published on
-  PyPI, and the Core catalog does not yet provide a pinned install URL and
-  SHA-256. Do not treat `pip install dcc-mcp-tiled` as a working install path.
+- A trusted, exact `dcc-mcp-tiled` wheel and its publisher-provided SHA-256.
+  The project publishes wheels on [PyPI](https://pypi.org/project/dcc-mcp-tiled/);
+  check whether the Core catalog currently supplies an immutable URL and digest.
 
 The adapter is a standalone service. It does not install a plug-in into Tiled,
 does not need a running editor window, and does not require authentication to a
@@ -34,8 +34,7 @@ mutable `latest` URL.
 
 ## Agent quick path
 
-Until a catalog install block is published, obtain the wheel from a trusted
-release or build it from a reviewed checkout. Verify the wheel SHA-256 supplied
+Obtain the wheel from a trusted release or build it from a reviewed checkout. Verify the wheel SHA-256 supplied
 by that source, then install the wheel file itself:
 
 ```text
@@ -44,7 +43,7 @@ dcc-mcp-tiled-doctor doctor --json
 ```
 
 The wheel path must replace the placeholder above. Agents must not infer a
-future release URL or checksum. The intended catalog instructions URL is:
+release URL or checksum that has not been verified. The intended catalog instructions URL is:
 
 ```text
 https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-tiled/main/install.md
@@ -189,8 +188,8 @@ binds the manifest and Sigstore-bundle digests, repeats those checks immediately
 before execution, and invokes the CLI without a shell. A PATH or file
 replacement fails closed. Planning is read-only and does not install or repair
 the adapter. Accept a wheel only when the plan or another trusted source
-provides an immutable artifact and SHA-256; the current PyPI and pinned catalog
-publication work is still pending. The following retry retains the exact Tiled
+provides an immutable artifact and SHA-256. The adapter is published on PyPI;
+check the current catalog plan separately for a pinned URL and digest. The following retry retains the exact Tiled
 executable selected by the original doctor request.
 
 ### `core_version_below_floor` / exit 10

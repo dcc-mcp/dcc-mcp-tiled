@@ -62,10 +62,9 @@ replace the requested output only after Tiled returns a valid, non-empty result.
 ## Install
 
 Install [Tiled](https://www.mapeditor.org/download.html) 1.10 or newer, then
-follow the [agent-first installation guide](install.md). The adapter is not
-currently published on PyPI, so `pip install dcc-mcp-tiled` must not be treated
-as a working install path. Install a checksum-verified wheel from a trusted
-release or reviewed checkout, then run:
+follow the [agent-first installation guide](install.md). The adapter is published
+on [PyPI](https://pypi.org/project/dcc-mcp-tiled/); install an exact,
+checksum-verified wheel from a trusted release or reviewed checkout, then run:
 
 ```bash
 dcc-mcp-tiled-doctor doctor --json
