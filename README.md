@@ -76,11 +76,11 @@ The deprecated `dcc-mcp-tiled-install` compatibility alias performs
 verification only and never writes an installation.
 
 When the fixed driver is unavailable, catalog planning is exposed only through
-`dcc-mcp-tiled-doctor catalog-plan --json`. That wrapper authenticates the
-exact Core 0.20.14 CLI bytes against Core's signed platform update manifest and
-rechecks the path and digest immediately before the read-only plan. Missing or
-untrusted executables return an explicit blocker instead of a placeholder or
-browser-only remediation.
+`dcc-mcp-tiled-doctor catalog-plan --json`. That wrapper still authenticates
+the exact legacy Core 0.20.14 CLI bytes against Core's signed platform update
+manifest and rechecks the path and digest immediately before the read-only
+plan. Missing or untrusted executables return an explicit blocker instead of
+a placeholder or browser-only remediation.
 
 The adapter discovers `tiled`/`tiled.exe` from `PATH` and common Windows install
 locations. Set an explicit executable when needed:
@@ -98,7 +98,8 @@ directory is accessible.
 The MCP endpoint is registered with DCC-MCP Core and is also available directly
 from the adapter's loopback HTTP server. The discovery examples below require
 the standalone [`dccmcp` CLI](https://github.com/dcc-mcp/dcc-mcp-cli#install),
-which is separate from the Core 0.20.14 CLI used by the catalog-plan wrapper.
+which is separate from the legacy Core 0.20.14 CLI used by the catalog-plan
+wrapper. The adapter itself requires `dcc-mcp-core>=0.22.2,<1.0.0`.
 Use `dccmcp list` to discover live instances and their MCP URLs, then search
 for Tiled tools with `dccmcp search --dcc-type tiled --query map`. When multiple
 Tiled instances are present, add `--instance-id <id>` to select one.

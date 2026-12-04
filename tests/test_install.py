@@ -194,14 +194,14 @@ def test_driver_missing_fails_closed_when_path_cli_does_not_match_python_core(
 ) -> None:
     executable = tmp_path / "tiled"
     executable.write_text("placeholder", encoding="utf-8")
-    monkeypatch.setattr(install, "core_version", "0.20.14")
+    monkeypatch.setattr(install, "core_version", install.MIN_CORE_VERSION)
     monkeypatch.setattr(
         install,
         "_probe_core_cli",
         lambda: install.CoreCliProbe(
             install.VerifiedCoreCli(
                 path=str((tmp_path / "dcc-mcp-cli").resolve()),
-                version="0.20.15",
+                version=install.ATTESTED_CLI_VERSION,
                 sha256="a" * 64,
                 manifest_sha256="b" * 64,
                 manifest_bundle_sha256="c" * 64,
@@ -224,8 +224,8 @@ def test_driver_missing_fails_closed_when_path_cli_does_not_match_python_core(
         "stage": "core_cli_preflight",
         "reason": "core_cli_version_mismatch",
     }
-    assert report["requirements"]["core_version"] == "0.20.14"
-    assert report["requirements"]["core_cli_version"] == "0.20.15"
+    assert report["requirements"]["core_version"] == install.core_version
+    assert report["requirements"]["core_cli_version"] == install.ATTESTED_CLI_VERSION
     assert report["next_steps"] == []
     assert report["blocker"]["reason"] == "verified_core_cli_required"
     assert report["blocker"]["probe_failure"] == "version_mismatch"
@@ -244,7 +244,7 @@ def test_fake_same_version_core_cli_fails_attestation_before_catalog_action(
         install.subprocess,
         "run",
         lambda *args, **kwargs: subprocess.CompletedProcess(
-            args[0], 0, "dcc-mcp-cli 0.20.14\n", ""
+            args[0], 0, "dcc-mcp-cli %s\n" % install.ATTESTED_CLI_VERSION, ""
         ),
     )
     monkeypatch.setattr(
@@ -267,9 +267,10 @@ def test_fake_same_version_core_cli_fails_attestation_before_catalog_action(
 
 
 def test_catalog_wrapper_detects_cli_replacement_before_action(monkeypatch, capsys) -> None:
+    monkeypatch.setattr(install, "core_version", install.ATTESTED_CLI_VERSION)
     verified = install.VerifiedCoreCli(
         path=str((ROOT / "verified-dcc-mcp-cli").resolve()),
-        version=install.MIN_CORE_VERSION,
+        version=install.ATTESTED_CLI_VERSION,
         sha256="a" * 64,
         manifest_sha256="b" * 64,
         manifest_bundle_sha256="c" * 64,
@@ -341,7 +342,7 @@ def test_declared_core_floor_cli_executes_the_emitted_catalog_plan(monkeypatch, 
         timeout=20,
     )
     assert version.returncode == 0
-    assert version.stdout.strip() == "dcc-mcp-cli %s" % install.MIN_CORE_VERSION
+    assert version.stdout.strip() == "dcc-mcp-cli %s" % install.ATTESTED_CLI_VERSION
 
     monkeypatch.setenv("DCC_MCP_TILED_CORE_CLI", str(cli))
     exit_code = install.main(["catalog-plan", "--json"])
@@ -379,10 +380,10 @@ def test_declared_core_floor_cli_matches_the_attested_release_manifest() -> None
     assert hashlib.sha256(bundle_path.read_bytes()).hexdigest() == release.manifest_bundle_sha256
     manifest = json.loads(manifest_bytes)
     assert manifest["dcc-mcp-cli"] == {
-        "version": install.MIN_CORE_VERSION,
+        "version": install.ATTESTED_CLI_VERSION,
         "url": (
             "https://github.com/dcc-mcp/dcc-mcp-core/releases/download/"
-            "v0.20.14/%s" % release.asset_name
+            "v%s/%s" % (install.ATTESTED_CLI_VERSION, release.asset_name)
         ),
         "sha256": release.sha256,
         "release_notes": None,
@@ -413,8 +414,8 @@ def test_driver_missing_binds_the_official_floor_cli_to_python_core(
         "stage": "driver_preflight",
         "reason": "driver_missing",
     }
-    assert report["requirements"]["core_version"] == "0.20.14"
-    assert report["requirements"]["core_cli_version"] == "0.20.14"
+    assert report["requirements"]["core_version"] == install.ATTESTED_CLI_VERSION
+    assert report["requirements"]["core_cli_version"] == install.ATTESTED_CLI_VERSION
     assert report["requirements"]["core_cli_matches_python"] is True
     assert report["next_steps"][0]["command"] == [
         "dcc-mcp-tiled-doctor",
@@ -432,11 +433,19 @@ def test_core_cli_floor_is_projected_into_package_docs_and_ci() -> None:
     workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
     floor = install.MIN_CORE_VERSION
 
-    assert floor == "0.20.14"
+    assert floor == "0.22.2"
+    assert install.ATTESTED_CLI_VERSION == "0.20.14"
     assert 'dependencies = ["dcc-mcp-core>=%s,<1.0.0"]' % floor in pyproject
     assert "DCC-MCP Core %s or newer" % floor in install_guide
-    assert "dcc-mcp-core/CLI >=%s" % floor in skill
-    assert 'CORE_CLI_VERSION: "%s"' % floor in workflow
+    assert (
+        "dcc-mcp-core >=%s (catalog-plan CLI %s)"
+        % (
+            floor,
+            install.ATTESTED_CLI_VERSION,
+        )
+        in skill
+    )
+    assert 'CORE_CLI_VERSION: "%s"' % install.ATTESTED_CLI_VERSION in workflow
     assert "dcc-mcp-core==${CORE_CLI_VERSION}" in workflow
     assert (
         'CORE_CLI_MANIFEST_SHA256: "%s"'
@@ -470,7 +479,7 @@ def test_verify_reports_runtime_versions_configuration_and_floors(
     assert report["operation"] == "verify"
     assert report["directly_usable"] is True
     assert report["failure"] is None
-    assert report["requirements"]["min_core_version"] == "0.20.14"
+    assert report["requirements"]["min_core_version"] == "0.22.2"
     assert report["requirements"]["min_core_cli_version"] == "0.20.14"
     assert report["requirements"]["min_tiled_version"] == "1.10.0"
     assert report["runtime"]["version"] == "1.12.2"

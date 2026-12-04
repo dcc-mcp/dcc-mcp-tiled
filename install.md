@@ -3,8 +3,8 @@
 ## Requirements
 
 - Python 3.9 or newer.
-- DCC-MCP Core 0.20.14 or newer. Catalog planning additionally requires the
-  exact official Core 0.20.14 CLI asset selected by
+- DCC-MCP Core 0.22.2 or newer. The read-only catalog-plan wrapper additionally
+  requires the exact legacy Core 0.20.14 CLI asset selected by
   `DCC_MCP_TILED_CORE_CLI` or `PATH`; the doctor checks its full SHA-256
   against the platform update manifest that Core publishes with a Sigstore
   bundle. Matching `--version` output alone is never trusted.
@@ -183,7 +183,7 @@ version is the strongest automated compatibility evidence.
 
 Run the returned `dcc-mcp-tiled-doctor catalog-plan --json` command to resolve
 the current adapter catalog plan. The wrapper resolves one exact CLI path,
-checks its size and SHA-256 against Core 0.20.14's platform update manifest,
+checks its size and SHA-256 against the legacy Core 0.20.14 platform update manifest,
 binds the manifest and Sigstore-bundle digests, repeats those checks immediately
 before execution, and invokes the CLI without a shell. A PATH or file
 replacement fails closed. Planning is read-only and does not install or repair
@@ -194,15 +194,15 @@ executable selected by the original doctor request.
 
 ### `core_version_below_floor` / exit 10
 
-Upgrade DCC-MCP Core to at least 0.20.14 in the same Python environment as the
+Upgrade DCC-MCP Core to at least 0.22.2 in the same Python environment as the
 adapter.
 
 ### `core_cli_unavailable` / `core_cli_untrusted` / `core_cli_version_mismatch` / exit 10
 
-The catalog-plan wrapper currently attests only Core 0.20.14 and its matching
-official `dcc-mcp-cli` asset. A newer supported Core version reports
+The catalog-plan wrapper attests only the legacy Core 0.20.14 release and its
+matching official `dcc-mcp-cli` asset. A newer Python Core version reports
 `release_not_attested` for this wrapper; a matching newer CLI alone cannot make
-the plan available. For Core 0.20.14, verify the release's signed platform update
+the plan available. For that attested release, verify the signed platform update
 manifest and CLI checksum, then set `DCC_MCP_TILED_CORE_CLI` to that absolute
 asset path or place only that asset on `PATH`. The report is an honest blocker;
 it does not open a browser or claim that version output proves provenance. A
