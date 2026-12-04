@@ -20,7 +20,8 @@ from dcc_mcp_core import __version__ as core_version
 from .__version__ import __version__
 from .bridge import TiledCli, TiledError, TiledLaunchError, TiledTimeoutError
 
-MIN_CORE_VERSION = "0.20.14"
+MIN_CORE_VERSION = "0.22.2"
+ATTESTED_CLI_VERSION = "0.20.14"
 MIN_TILED_VERSION = "1.10.0"
 
 # Version of the report document itself, which the published Install SOP schema
@@ -190,7 +191,7 @@ def _same_resolved_candidate(expected: Path, source: str) -> bool:
 
 
 def _probe_core_cli() -> CoreCliProbe:
-    if core_version != MIN_CORE_VERSION:
+    if core_version != ATTESTED_CLI_VERSION:
         return CoreCliProbe(None, "release_not_attested")
     release = _core_cli_release()
     if release is None:
@@ -300,8 +301,9 @@ def _core_cli_blocker(probe: CoreCliProbe) -> dict[str, Any]:
         "reason": "verified_core_cli_required",
         "probe_failure": probe.failure_reason,
         "minimum_version": MIN_CORE_VERSION,
+        "attested_cli_version": ATTESTED_CLI_VERSION,
         "release_url": "https://github.com/dcc-mcp/dcc-mcp-core/releases/tag/v%s"
-        % MIN_CORE_VERSION,
+        % ATTESTED_CLI_VERSION,
     }
     if release is not None:
         blocker.update(
@@ -408,7 +410,7 @@ def _report(
         },
         "requirements": {
             "min_core_version": MIN_CORE_VERSION,
-            "min_core_cli_version": MIN_CORE_VERSION,
+            "min_core_cli_version": ATTESTED_CLI_VERSION,
             "min_tiled_version": MIN_TILED_VERSION,
             "core_version": reported_core_version,
             "core_cli_version": (
