@@ -470,7 +470,7 @@ def test_verify_reports_runtime_versions_configuration_and_floors(
     assert report["operation"] == "verify"
     assert report["directly_usable"] is True
     assert report["failure"] is None
-    assert report["requirements"]["min_core_version"] == "0.20.14"
+    assert report["requirements"]["min_core_version"] == "0.22.2"
     assert report["requirements"]["min_core_cli_version"] == "0.20.14"
     assert report["requirements"]["min_tiled_version"] == "1.10.0"
     assert report["runtime"]["version"] == "1.12.2"
