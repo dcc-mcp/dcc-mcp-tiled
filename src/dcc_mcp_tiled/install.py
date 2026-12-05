@@ -20,7 +20,7 @@ from dcc_mcp_core import __version__ as core_version
 from .__version__ import __version__
 from .bridge import TiledCli, TiledError, TiledLaunchError, TiledTimeoutError
 
-MIN_CORE_VERSION = "0.20.14"
+MIN_CORE_VERSION = "0.22.2"
 MIN_TILED_VERSION = "1.10.0"
 
 # Version of the report document itself, which the published Install SOP schema

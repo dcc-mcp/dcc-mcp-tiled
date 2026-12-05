@@ -3,7 +3,7 @@
 ## Requirements
 
 - Python 3.9 or newer.
-- DCC-MCP Core 0.20.14 or newer. Catalog planning additionally requires the
+- DCC-MCP Core 0.22.2 or newer. Catalog planning additionally requires the
   exact official Core 0.20.14 CLI asset selected by
   `DCC_MCP_TILED_CORE_CLI` or `PATH`; the doctor checks its full SHA-256
   against the platform update manifest that Core publishes with a Sigstore
@@ -194,7 +194,7 @@ executable selected by the original doctor request.
 
 ### `core_version_below_floor` / exit 10
 
-Upgrade DCC-MCP Core to at least 0.20.14 in the same Python environment as the
+Upgrade DCC-MCP Core to at least 0.22.2 in the same Python environment as the
 adapter.
 
 ### `core_cli_unavailable` / `core_cli_untrusted` / `core_cli_version_mismatch` / exit 10
