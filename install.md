@@ -3,11 +3,13 @@
 ## Requirements
 
 - Python 3.9 or newer.
-- DCC-MCP Core 0.20.14 or newer. Catalog planning additionally requires the
-  exact official Core 0.20.14 CLI asset selected by
-  `DCC_MCP_TILED_CORE_CLI` or `PATH`; the doctor checks its full SHA-256
-  against the platform update manifest that Core publishes with a Sigstore
-  bundle. Matching `--version` output alone is never trusted.
+- DCC-MCP Core 0.22.2 or newer. Older Core releases register hosts in a
+  registry that current gateways and the CLI no longer read.
+- Catalog planning additionally requires the exact official `dcc-mcp-cli`
+  0.23.4 `dcc-mcp-cli-<platform>` asset selected by `DCC_MCP_TILED_CORE_CLI`
+  or `PATH`; the doctor checks its full SHA-256 against the platform update
+  manifest that the CLI release publishes with a Sigstore bundle. Matching
+  `--version` output alone is never trusted.
 - Tiled 1.10.0 or newer with the official `--evaluate` scripting interface.
 - A trusted, exact `dcc-mcp-tiled` wheel and its publisher-provided SHA-256.
   The project publishes wheels on [PyPI](https://pypi.org/project/dcc-mcp-tiled/);
@@ -183,7 +185,7 @@ version is the strongest automated compatibility evidence.
 
 Run the returned `dcc-mcp-tiled-doctor catalog-plan --json` command to resolve
 the current adapter catalog plan. The wrapper resolves one exact CLI path,
-checks its size and SHA-256 against Core 0.20.14's platform update manifest,
+checks its size and SHA-256 against the `dcc-mcp-cli` 0.23.4 platform update manifest,
 binds the manifest and Sigstore-bundle digests, repeats those checks immediately
 before execution, and invokes the CLI without a shell. A PATH or file
 replacement fails closed. Planning is read-only and does not install or repair
@@ -194,16 +196,16 @@ executable selected by the original doctor request.
 
 ### `core_version_below_floor` / exit 10
 
-Upgrade DCC-MCP Core to at least 0.20.14 in the same Python environment as the
+Upgrade DCC-MCP Core to at least 0.22.2 in the same Python environment as the
 adapter.
 
 ### `core_cli_unavailable` / `core_cli_untrusted` / `core_cli_version_mismatch` / exit 10
 
-The catalog-plan wrapper currently attests only Core 0.20.14 and its matching
-official `dcc-mcp-cli` asset. A newer supported Core version reports
-`release_not_attested` for this wrapper; a matching newer CLI alone cannot make
-the plan available. For Core 0.20.14, verify the release's signed platform update
-manifest and CLI checksum, then set `DCC_MCP_TILED_CORE_CLI` to that absolute
+The catalog-plan wrapper attests only the official `dcc-mcp-cli` 0.23.4 release,
+independent of the installed Core version; any other CLI release reports
+`core_cli_untrusted` or `core_cli_version_mismatch`. Download the
+`dcc-mcp-cli-<platform>` asset from that release, verify its signed platform
+update manifest and checksum, then set `DCC_MCP_TILED_CORE_CLI` to that absolute
 asset path or place only that asset on `PATH`. The report is an honest blocker;
 it does not open a browser or claim that version output proves provenance. A
 missing, mismatched, replaced, or digest-invalid CLI is never used to resolve a
