@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+## [0.5.2](https://github.com/dcc-mcp/dcc-mcp-tiled/compare/v0.5.1...v0.5.2) (2026-12-06)
+
+
+### Bug Fixes
+
+* attest the standalone dcc-mcp-cli and require Core 0.22.2 ([#32](https://github.com/dcc-mcp/dcc-mcp-tiled/issues/32)) ([28bcec4](https://github.com/dcc-mcp/dcc-mcp-tiled/commit/28bcec4079b6ad6baeec7ca597856c8132b87c84))
+
+
+### Documentation
+
+* clarify published adapter wheel ([c339505](https://github.com/dcc-mcp/dcc-mcp-tiled/commit/c33950557403c188e5d253e3ef3bf4c56acee44c))
+* clarify Tiled catalog plan attestation ([eea2889](https://github.com/dcc-mcp/dcc-mcp-tiled/commit/eea28897c46da69b42c212b3ae95346456df2334))
+* clarify Tiled CLI discovery prerequisites ([885803f](https://github.com/dcc-mcp/dcc-mcp-tiled/commit/885803f62745873431d65f4f866e9d6082189e01))
+* correct Tiled instance discovery ([843d8f9](https://github.com/dcc-mcp/dcc-mcp-tiled/commit/843d8f9335d91e2e578e95f39a2e38e44ea7e298))
+* **readme:** add the generated DCC-MCP host matrix pointer ([#21](https://github.com/dcc-mcp/dcc-mcp-tiled/issues/21)) ([449db42](https://github.com/dcc-mcp/dcc-mcp-tiled/commit/449db4244caf08bfed41d7088f7053508cd9da6e))
+* refresh the generated DCC-MCP host matrix pointer ([4c468e8](https://github.com/dcc-mcp/dcc-mcp-tiled/commit/4c468e8a2e8fe2dbffda5ecfadbcbe3293690693))
+* refresh the generated DCC-MCP host matrix pointer ([c8142ce](https://github.com/dcc-mcp/dcc-mcp-tiled/commit/c8142cea34e2052b36c1fca5c04ed14ebe4a4944))
+* refresh the generated DCC-MCP host matrix pointer ([#23](https://github.com/dcc-mcp/dcc-mcp-tiled/issues/23)) ([6351eb5](https://github.com/dcc-mcp/dcc-mcp-tiled/commit/6351eb5820b4c50009d29173451c726cea293250))
+* refresh the generated DCC-MCP host matrix pointer ([#27](https://github.com/dcc-mcp/dcc-mcp-tiled/issues/27)) ([2431141](https://github.com/dcc-mcp/dcc-mcp-tiled/commit/24311417a6a7bf757c0acae04885d50ce5d5f909))
+
 ## [0.5.1](https://github.com/dcc-mcp/dcc-mcp-tiled/compare/v0.5.0...v0.5.1) (2026-09-27)
 
 
