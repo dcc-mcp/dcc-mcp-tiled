@@ -20,8 +20,10 @@ from dcc_mcp_core import __version__ as core_version
 from .__version__ import __version__
 from .bridge import TiledCli, TiledError, TiledLaunchError, TiledTimeoutError
 
-MIN_CORE_VERSION = "0.20.14"
+MIN_CORE_VERSION = "0.22.2"
 MIN_TILED_VERSION = "1.10.0"
+CORE_CLI_VERSION = "0.23.4"
+CORE_CLI_REPOSITORY = "dcc-mcp/dcc-mcp-cli"
 
 # Version of the report document itself, which the published Install SOP schema
 # pins with `const: 1`. It is NOT `INSTALL_SOP_SCHEMA_VERSION`: that constant is
@@ -48,7 +50,7 @@ class DoctorRequest:
 
 @dataclass(frozen=True)
 class CoreCliRelease:
-    """Pinned identity from an attested official Core update manifest."""
+    """Pinned identity from an attested official dcc-mcp-cli update manifest."""
 
     platform_key: str
     asset_name: str
@@ -81,26 +83,26 @@ _CORE_CLI_RELEASES = {
     "linux-x86_64": CoreCliRelease(
         platform_key="linux-x86_64",
         asset_name="dcc-mcp-cli-linux-x86_64",
-        size=40_613_120,
-        sha256="312bc63f744b62c34ccd48405f77d900d0a8a6d0b7dd18cddfaa4cb34aa4cb56",
-        manifest_sha256="fae68f7d7285d5b63acfd8eb312bc5cd3b9f86ee436566809d5c086c76ce9ebf",
-        manifest_bundle_sha256=("10416da17bff09a09f263ea7f9a68d665ea1859fc6f1021e0aa1a8e55a519edf"),
+        size=63_927_792,
+        sha256="65824d3beba8d02cc8c882fc759064e50674eb5d79725e0ee416a397e7e7e452",
+        manifest_sha256="d9f829e623e1726dbfe259759b0f808249d751c1d4c165dcd12c8ee200fdc7c2",
+        manifest_bundle_sha256=("62d21aa6286108fa07f0ece1542bc9a9f9a3f79579c07c30f4f156748184a196"),
     ),
     "windows-x86_64": CoreCliRelease(
         platform_key="windows-x86_64",
         asset_name="dcc-mcp-cli-windows-x86_64.exe",
-        size=43_001_856,
-        sha256="b463ace343322712baa667846ddbd1bbced09b854829d087d61372108c156b62",
-        manifest_sha256="7d0751fba84406a206bbfd31d7852ae216d84ec9f4d718e493cee48b713a48a8",
-        manifest_bundle_sha256=("1c7fde6d725be60b5b80076d37f5a691f40585896f297f48f4139a4736198511"),
+        size=57_814_016,
+        sha256="208174e50a5962712deebc027220dfd1692c77efb13b28407a33ea1cf15f84ea",
+        manifest_sha256="811cf0e230ca93d510755d479346c312632a4bef1ad61fb6556300b7d544f9a6",
+        manifest_bundle_sha256=("b4dc98ceef8f9838db4b539e577e95a1dbef32da4fb32fc524826f8d7f72459d"),
     ),
     "macos-universal2": CoreCliRelease(
         platform_key="macos-universal2",
         asset_name="dcc-mcp-cli-macos-universal2",
-        size=73_712_432,
-        sha256="99730209fed774e5254905215ab80975abe9b21ca3a6675cdb645e53126c7d27",
-        manifest_sha256="8be7561f08139e68e755f55f2e54c971e500a0b520912397e8fa91299bcf385e",
-        manifest_bundle_sha256=("c27e26aba9fd420e89e51e656d96f18dce209bb03ae3eeaf127d9f78350121d2"),
+        size=108_443_600,
+        sha256="8a9a044c94bf647900ab5aeb02e6c922fbaf22a0a350c047cf8e1771707bb313",
+        manifest_sha256="6d0cd4d52bae4762ce431e2385f7b31d4814a8fd51344c0c8fb20bf10623a618",
+        manifest_bundle_sha256=("6d04c855880521dd0879d982d8ee56f11c0aa58842e95ad76774d6f039d1dc4a"),
     ),
 }
 
@@ -190,8 +192,6 @@ def _same_resolved_candidate(expected: Path, source: str) -> bool:
 
 
 def _probe_core_cli() -> CoreCliProbe:
-    if core_version != MIN_CORE_VERSION:
-        return CoreCliProbe(None, "release_not_attested")
     release = _core_cli_release()
     if release is None:
         return CoreCliProbe(None, "platform_not_attested")
@@ -219,7 +219,7 @@ def _probe_core_cli() -> CoreCliProbe:
         return CoreCliProbe(None, "version_probe_failed")
     if completed.returncode != 0:
         return CoreCliProbe(None, "version_probe_failed")
-    prefix = "dcc-mcp-cli "
+    prefix = "dccmcp "
     output = completed.stdout.strip()
     version = output[len(prefix) :] if output.startswith(prefix) else ""
     if _version_tuple(version) is None:
@@ -299,9 +299,9 @@ def _core_cli_blocker(probe: CoreCliProbe) -> dict[str, Any]:
     blocker: dict[str, Any] = {
         "reason": "verified_core_cli_required",
         "probe_failure": probe.failure_reason,
-        "minimum_version": MIN_CORE_VERSION,
-        "release_url": "https://github.com/dcc-mcp/dcc-mcp-core/releases/tag/v%s"
-        % MIN_CORE_VERSION,
+        "minimum_version": CORE_CLI_VERSION,
+        "release_url": "https://github.com/%s/releases/tag/v%s"
+        % (CORE_CLI_REPOSITORY, CORE_CLI_VERSION),
     }
     if release is not None:
         blocker.update(
@@ -408,14 +408,11 @@ def _report(
         },
         "requirements": {
             "min_core_version": MIN_CORE_VERSION,
-            "min_core_cli_version": MIN_CORE_VERSION,
+            "min_core_cli_version": CORE_CLI_VERSION,
             "min_tiled_version": MIN_TILED_VERSION,
             "core_version": reported_core_version,
             "core_cli_version": (
                 _bounded_version_text(core_cli_version) if core_cli_version is not None else None
-            ),
-            "core_cli_matches_python": (
-                core_cli_version == core_version if core_cli_version is not None else None
             ),
             "core_cli_path": core_cli.path if core_cli is not None else None,
             "core_cli_sha256": core_cli.sha256 if core_cli is not None else None,
@@ -563,7 +560,7 @@ def _evaluate(request: DoctorRequest, cli: TiledCli) -> dict[str, Any]:
                     blocker=_core_cli_blocker(probe),
                 )
             core_cli = probe.verified
-            if core_cli.version != core_version:
+            if core_cli.version != CORE_CLI_VERSION:
                 return _report(
                     request,
                     status,
@@ -636,7 +633,7 @@ def _run_catalog_plan(request: DoctorRequest) -> int:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 10
     core_cli = probe.verified
-    if core_cli.version != core_version:
+    if core_cli.version != CORE_CLI_VERSION:
         report = _report(
             request,
             {"ready": False},
@@ -669,6 +666,7 @@ def _run_catalog_plan(request: DoctorRequest) -> int:
                 "--output",
                 "json",
                 "--non-interactive",
+                "--offline",
             ],
             check=False,
             capture_output=True,
