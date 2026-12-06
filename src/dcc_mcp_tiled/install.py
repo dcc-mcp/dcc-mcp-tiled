@@ -666,6 +666,7 @@ def _run_catalog_plan(request: DoctorRequest) -> int:
                 "--output",
                 "json",
                 "--non-interactive",
+                "--offline",
             ],
             check=False,
             capture_output=True,

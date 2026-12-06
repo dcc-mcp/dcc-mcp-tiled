@@ -189,7 +189,8 @@ checks its size and SHA-256 against the `dcc-mcp-cli` 0.23.4 platform update man
 binds the manifest and Sigstore-bundle digests, repeats those checks immediately
 before execution, and invokes the CLI without a shell. A PATH or file
 replacement fails closed. Planning is read-only and does not install or repair
-the adapter. Accept a wheel only when the plan or another trusted source
+the adapter: the CLI runs with `--offline`, so it plans from its verified cached
+or bundled catalog without network access or cache writes. Accept a wheel only when the plan or another trusted source
 provides an immutable artifact and SHA-256. The adapter is published on PyPI;
 check the current catalog plan separately for a pinned URL and digest. The following retry retains the exact Tiled
 executable selected by the original doctor request.

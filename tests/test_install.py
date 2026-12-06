@@ -344,6 +344,41 @@ def test_probe_does_not_depend_on_the_python_core_version(tmp_path, monkeypatch)
     assert probe.failure_reason == "path_unresolvable"
 
 
+def test_catalog_plan_runs_the_attested_cli_offline(monkeypatch, capsys) -> None:
+    verified = install.VerifiedCoreCli(
+        path=str((ROOT / "verified-dcc-mcp-cli").resolve()),
+        version=install.CORE_CLI_VERSION,
+        sha256="a" * 64,
+        manifest_sha256="b" * 64,
+        manifest_bundle_sha256="c" * 64,
+    )
+    monkeypatch.setattr(install, "_probe_core_cli", lambda: install.CoreCliProbe(verified, None))
+    calls = []
+
+    def fake_run(argv, **_kwargs):
+        calls.append(argv)
+        return subprocess.CompletedProcess(argv, 0, json.dumps({"dcc_type": "tiled"}), "")
+
+    monkeypatch.setattr(install.subprocess, "run", fake_run)
+
+    exit_code = install.main(["catalog-plan", "--json"])
+
+    assert exit_code == 0
+    assert json.loads(capsys.readouterr().out) == {"dcc_type": "tiled"}
+    assert calls == [
+        [
+            verified.path,
+            "install",
+            "--dcc-type",
+            "tiled",
+            "--output",
+            "json",
+            "--non-interactive",
+            "--offline",
+        ]
+    ]
+
+
 def test_attested_cli_executes_the_emitted_catalog_plan(monkeypatch, capsys) -> None:
     cli_text = os.environ.get("DCC_MCP_TILED_ATTESTED_CLI")
     if not cli_text:
