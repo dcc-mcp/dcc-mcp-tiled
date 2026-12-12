@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "dcc-mcp-tiled"
 version = "0.5.2"
-description = "Typed Tiled map automation for the DCC Model Context Protocol"
+description = "DCC Buddy for Tiled — Edit and inspect tile maps through MCP"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }

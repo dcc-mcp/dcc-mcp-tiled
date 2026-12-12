@@ -1,0 +1,5 @@
+# Keep the reviewed adapter SVG bytes stable across checkouts.
+/docs/images/dcc-mcp-tiled.svg text eol=lf
+/docs/images/dcc-mcp-tiled-dark.svg text eol=lf
+/docs/images/dcc-buddy-tiled-icon.svg text eol=lf
+/docs/images/dcc-buddy-tiled-icon-dark.svg text eol=lf

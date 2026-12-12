@@ -1,0 +1,31 @@
+{
+  "product": "DCC Buddy",
+  "host": "tiled",
+  "source": "dcc-mcp/artwork",
+  "revision": "93d5f7b55ddb6877c1e3857d3e64252e6b17d667",
+  "version": "0.2.0-rc.1",
+  "manifest": "studio/adapters/manifest.json",
+  "manifestSha256": "29e3a18cd433cdf2c53e8a2fc39cbd134d61b2cbda1989c59490e35a804f4e74",
+  "assets": [
+    {
+      "path": "docs/images/dcc-mcp-tiled.svg",
+      "source": "studio/adapters/tiled/lockup-light.svg",
+      "sha256": "c1c7036dc5d8048b1a2e9155fc352b70c552a254397c40e7065eca0363107536"
+    },
+    {
+      "path": "docs/images/dcc-mcp-tiled-dark.svg",
+      "source": "studio/adapters/tiled/lockup-dark.svg",
+      "sha256": "02453fe8bc8a7f683f5ad5396fc73eef8d1fb7c0ec4f6fc5984023f8a40beee4"
+    },
+    {
+      "path": "docs/images/dcc-buddy-tiled-icon.svg",
+      "source": "studio/adapters/tiled/icon-light.svg",
+      "sha256": "c465e4b2dd28fabbcc79dbb659302bc2603a15d16dcf5e468804559fb153d339"
+    },
+    {
+      "path": "docs/images/dcc-buddy-tiled-icon-dark.svg",
+      "source": "studio/adapters/tiled/icon-dark.svg",
+      "sha256": "72a55e9cb891475c82dae5a6750a11d4230ec57f9f8a6e9ca537843b7e4ba2ba"
+    }
+  ]
+}
