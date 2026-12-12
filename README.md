@@ -1,10 +1,9 @@
-# dcc-mcp-tiled
+# DCC Buddy for Tiled
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/dcc-mcp-tiled-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/dcc-mcp-tiled.svg">
-    <img src="docs/images/dcc-mcp-tiled.svg" alt="DCC-MCP · TILED" width="600">
+    <img src="docs/images/dcc-mcp-tiled.svg" alt="DCC Buddy for Tiled" width="600">
   </picture>
 </p>
 
@@ -23,14 +22,14 @@ window.
 
 <!-- dcc-mcp-coverage-pointer:start -->
 <!-- Generated from dcc-mcp-catalog.yml by scripts/generate_adapter_pointer.py in dcc-mcp/dcc-mcp-core. Do not edit by hand. -->
-## Part of the DCC-MCP host matrix
+## Part of the DCC Buddy host matrix
 
 **dcc-mcp-tiled** — Tiled adapter for typed workspace-bounded map authoring, validation,
 and conversion.
 
-It is one of **49 host adapters** in the DCC-MCP catalog. Every adapter speaks the same
-MCP protocol and builds on the same core runtime contract; each one exposes the tools
-its own host needs on top of that.
+It is one of **49 host adapters** in the DCC Buddy catalog. Every adapter speaks the
+same MCP protocol and builds on the same core runtime contract; each one exposes the
+tools its own host needs on top of that.
 
 - [All host adapters and install metadata](https://dcc-mcp.github.io/ecosystem)
 - [Host matrix on the core README](https://github.com/dcc-mcp/dcc-mcp-core#readme)
@@ -95,7 +94,7 @@ On POSIX systems, separate multiple allowed roots with `:` instead of `;`.
 Without `DCC_MCP_TILED_ALLOWED_ROOTS`, only the server's current working
 directory is accessible.
 
-The MCP endpoint is registered with DCC-MCP Core and is also available directly
+The MCP endpoint is registered with DCC Buddy Core and is also available directly
 from the adapter's loopback HTTP server. The discovery examples below require
 the standalone [`dccmcp` CLI](https://github.com/dcc-mcp/dcc-mcp-cli#install),
 any release of which works for discovery; only the catalog-plan wrapper needs the
@@ -109,7 +108,7 @@ Tiled instances are present, add `--instance-id <id>` to select one.
 - Source and output paths must remain inside `DCC_MCP_TILED_ALLOWED_ROOTS`.
 - Inputs, responses, maps, tile cells, objects, coordinates, properties, and
   execution time all have explicit upper bounds.
-- Subprocesses run without a shell, support DCC-MCP cancellation, and are
+- Subprocesses run without a shell, support DCC Buddy cancellation, and are
   terminated on timeout.
 - Existing outputs require `overwrite=true`; successful writes are atomic.
 - The bundled driver is immutable package code. Tool arguments are JSON data,
