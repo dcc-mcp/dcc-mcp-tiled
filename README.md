@@ -60,7 +60,7 @@ replace the requested output only after Tiled returns a valid, non-empty result.
 
 ## Install
 
-Install [Tiled](https://www.mapeditor.org/download.html) 1.10 or newer, then
+Install [Tiled](https://www.mapeditor.org/download.html) 1.10.0 or newer, then
 follow the [agent-first installation guide](install.md). The adapter is published
 on [PyPI](https://pypi.org/project/dcc-mcp-tiled/); install an exact,
 checksum-verified wheel from a trusted release or reviewed checkout, then run:
@@ -94,7 +94,7 @@ On POSIX systems, separate multiple allowed roots with `:` instead of `;`.
 Without `DCC_MCP_TILED_ALLOWED_ROOTS`, only the server's current working
 directory is accessible.
 
-The MCP endpoint is registered with DCC Buddy Core and is also available directly
+The MCP endpoint is registered with DCC-MCP Core and is also available directly
 from the adapter's loopback HTTP server. The discovery examples below require
 the standalone [`dccmcp` CLI](https://github.com/dcc-mcp/dcc-mcp-cli#install),
 any release of which works for discovery; only the catalog-plan wrapper needs the

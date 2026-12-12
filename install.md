@@ -8,8 +8,9 @@
 ## Requirements
 
 - Python 3.9 or newer.
-- DCC Buddy Core 0.22.2 or newer. Older Core releases register hosts in a
-  registry that current gateways and the CLI no longer read.
+- DCC-MCP Core 0.22.2 or newer. The package requires `dcc-mcp-core>=0.22.2,<1.0.0`.
+  Older Core releases register hosts in a registry that current gateways and
+  the CLI no longer read.
 - Catalog planning additionally requires the exact official `dcc-mcp-cli`
   0.23.4 `dcc-mcp-cli-<platform>` asset selected by `DCC_MCP_TILED_CORE_CLI`
   or `PATH`; the doctor checks its full SHA-256 against the platform update
@@ -20,9 +21,8 @@
   The project publishes wheels on [PyPI](https://pypi.org/project/dcc-mcp-tiled/);
   check whether the Core catalog currently supplies an immutable URL and digest.
 
-The adapter is a standalone service. It does not install a plug-in into Tiled,
-does not need a running editor window, and does not require authentication to a
-remote Tiled endpoint.
+DCC Buddy for Tiled runs as a standalone service. It requires no editor
+plug-in, open editor window or remote Tiled credentials.
 
 ## Supported versions and platforms
 
@@ -134,9 +134,9 @@ across schema artifact revisions. It is not the revision of Core's published
 schema artifact (`adapter-install-sop-vN.schema.json`), which is versioned
 separately and may advance.
 
-After starting `dcc-mcp-tiled`, use the DCC Buddy CLI to discover its registered
-loopback endpoint. Tiled itself has no network endpoint or credentials in this
-adapter architecture.
+After starting `dcc-mcp-tiled`, run `dccmcp list` with the DCC-MCP CLI to
+discover the registered loopback endpoint. Tiled itself has no network
+endpoint or credentials in this adapter architecture.
 
 ## Upgrade
 
@@ -202,8 +202,8 @@ executable selected by the original doctor request.
 
 ### `core_version_below_floor` / exit 10
 
-Upgrade DCC Buddy Core to at least 0.22.2 in the same Python environment as the
-adapter.
+Upgrade DCC-MCP Core to at least 0.22.2 and below 1.0.0 in the same Python
+environment as the adapter.
 
 ### `core_cli_unavailable` / `core_cli_untrusted` / `core_cli_version_mismatch` / exit 10
 
@@ -232,5 +232,5 @@ Keep `DCC_MCP_TILED_EXECUTABLE` on the same checksum-verified binary and rerun
 ### Service not discovered
 
 Doctor verifies the local Tiled CLI, not a remote endpoint. Start
-`dcc-mcp-tiled` in the same Python environment, then inspect DCC Buddy Core's
+`dcc-mcp-tiled` in the same Python environment, then inspect DCC-MCP Core's
 registered instances. There is no Tiled authentication token to configure.

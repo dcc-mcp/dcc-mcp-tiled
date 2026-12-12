@@ -483,6 +483,9 @@ def test_core_floor_and_attested_cli_are_projected_into_package_docs_and_ci() ->
     assert cli == "0.23.4"
     assert 'dependencies = ["dcc-mcp-core>=%s,<1.0.0"]' % floor in pyproject
     assert "DCC-MCP Core %s or newer" % floor in install_guide
+    assert "`dcc-mcp-core>=%s,<1.0.0`" % floor in install_guide
+    assert "DCC Buddy Core" not in install_guide
+    assert "DCC Buddy for Tiled" in install_guide
     assert "`dcc-mcp-cli` %s" % cli in install_guide
     assert "dcc-mcp-core >=%s; dcc-mcp-cli %s" % (floor, cli) in skill
     assert 'CORE_VERSION: "%s"' % floor in workflow
