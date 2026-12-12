@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## [0.6.0](https://github.com/dcc-mcp/dcc-mcp-tiled/compare/v0.5.2...v0.6.0) (2026-12-12)
+
+
+### Features
+
+* refresh DCC Buddy branding for Tiled ([b26be83](https://github.com/dcc-mcp/dcc-mcp-tiled/commit/b26be83da0be343efb74924e8ca01fe4f0374aaa))
+* refresh DCC Buddy branding for Tiled ([4229dcd](https://github.com/dcc-mcp/dcc-mcp-tiled/commit/4229dcd40366de1df3a49e938bcc9b095c34b7e2))
+
+
+### Bug Fixes
+
+* preserve the core installation requirement ([66d8d51](https://github.com/dcc-mcp/dcc-mcp-tiled/commit/66d8d51d3bd9ee5eb1904b84b19cc1ed31f75072))
+
 ## [0.5.2](https://github.com/dcc-mcp/dcc-mcp-tiled/compare/v0.5.1...v0.5.2) (2026-12-06)
 
 
