@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## [0.6.1](https://github.com/dcc-mcp/dcc-mcp-tiled/compare/v0.6.0...v0.6.1) (2026-12-26)
+
+
+### Documentation
+
+* refresh the generated DCC Buddy host matrix pointer ([ad9ed38](https://github.com/dcc-mcp/dcc-mcp-tiled/commit/ad9ed3889bce3dbd32cf3f49ad995a8922b1f779))
+
 ## [0.6.0](https://github.com/dcc-mcp/dcc-mcp-tiled/compare/v0.5.2...v0.6.0) (2026-12-12)
 
 
